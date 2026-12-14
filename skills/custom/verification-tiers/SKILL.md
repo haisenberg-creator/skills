@@ -31,7 +31,7 @@ When a ticket declares `seam:`, treat that seam as pre-agreed with the user for 
 ## When No `Verify:` Line Exists
 
 - **Interactive session** (direct user request or `/implement` without a ticket): before writing any test or production code, output a 2-line **Verification Plan** (the `Verify:` line plus one sentence on why that tier fits) and wait for the user's confirmation.
-- **Unattended run** (`execute-tickets` or `implement-spec` on a ticket missing `Verify:`): pick the lowest tier that proves the ticket's acceptance criteria, record the chosen `Verify:` line in your completion report, and proceed without blocking.
+- **Unattended run** (`implement-spec` on a ticket missing `Verify:`): pick the lowest tier that proves the ticket's acceptance criteria, record the chosen `Verify:` line in your completion report, and proceed without blocking.
 
 ## Hard Guardrails
 

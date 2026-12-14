@@ -4,6 +4,7 @@
     "name": "Matt Pocock",
     "url": "https://www.aihero.dev"
   },
+  "description": "Matt Pocock's skills for real engineering, as an installable Claude Code plugin.",
   "plugins": [
     {
       "name": "mattpocock-skills",

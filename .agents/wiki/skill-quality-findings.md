@@ -50,7 +50,7 @@ Median `SKILL.md` length in core upstream buckets was 66.5 lines at `haisenberg-
 
 ## Track 1 Remediation Update (2026-12-14)
 
-Sources: Track 1A subagent (`96dd5dc8-bb16-44d8-8bdf-5b7eb7d0b086`) and Track 1B subagent (`476ec7eb-288d-4d87-b308-8b7e90d64852`), applied on top of `haisenberg-creator/skills@d6d60fc` (uncommitted working tree as of 2026-12-14):
+Sources: Track 1A subagent (`96dd5dc8-bb16-44d8-8bdf-5b7eb7d0b086`) and Track 1B subagent (`476ec7eb-288d-4d87-b308-8b7e90d64852`), committed at `haisenberg-creator/skills@2e3580e` on 2026-12-14:
 
 - **Superseded (all 8 runtime-breaking bugs)**:
   1. `skills/design/taste-skill/SKILL.md`: Fixed corrupted comma-ban wording on lines 699, 743, 749, 756, 1000 and clarified curly vs straight quotes on line 366.

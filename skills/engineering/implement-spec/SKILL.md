@@ -26,8 +26,9 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 3. Create the integration branch. If the issue tracker closes work through PRs, or the user asks for one, open a draft PR after the first merge in step 5 (a branch with no commits ahead of main can't open one), marked as closing the spec and tickets.
 
-4. Use a fresh **implementer subagent** for each ticket, each in its own worktree on its own branch. Each implementer subagent:
+4. Use a fresh **implementer subagent** (with a fresh context window) for each ticket, each in its own worktree on its own branch. Each implementer subagent:
    - confirms its worktree is based on the integration branch before starting, and resets onto it if not;
+   - honors any model-invoked skills listed in the ticket's `Required skills` field when present (for example, applying design skills for UI/UX tickets or `prototype` for exploratory UI/UX tickets), and never invokes user-invoked skills;
    - calls the Skill tool with `verification-tiers` to honor the ticket's `Verify:` tier and test budget, calling `tdd` only for Tiers 2 and 3 at the ticket's pre-agreed `seam:`, and running typechecking and lint regularly;
    - calls the Skill tool with `verify-web-app` to execute the ticket's Playwright Journey and capture screenshot proof in `e2e/.evidence/`;
    - merges the integration branch tip into its own branch before reporting done

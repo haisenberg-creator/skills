@@ -8,6 +8,7 @@ Skills for frontend design, UI craft, motion, and 3D visual engineering.
 - **[redesign-skill](./redesign-skill/SKILL.md)**: Upgrades existing websites and apps to premium quality without breaking functionality or rewriting from scratch.
 - **[emil-design-eng](./emil-design-eng/SKILL.md)**: Emil Kowalski's philosophy on UI polish, component design, purposeful animations, and micro-interactions.
 - **[visual-prototype](./visual-prototype/SKILL.md)**: Interactive visual prototyping for evaluating layouts, components, and design variants.
+- **[precision-prototype](./precision-prototype/SKILL.md)**: Build a single, highly-detailed prototype workbench with custom viewports, live in-canvas sync, and bake-to-code persistence after relentlessly interviewing the user.
 - **[pick-ui-library](./pick-ui-library/SKILL.md)**: Decision framework for selecting the right component library or design system for a project.
 - **[impeccable](./impeccable/SKILL.md)**: Design intelligence engine for AI agents with 24 commands, durable PRODUCT.md truth, and static quality detectors.
 - **[landing-page-design](./landing-page-design/SKILL.md)**: Complete landing page design system with intake questionnaires, narrative structure, conversion copy, and visual tokens.

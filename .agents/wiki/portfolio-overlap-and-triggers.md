@@ -44,6 +44,14 @@ As of `haisenberg-creator/skills@d6d60fc`, five fork-added skills sat outside `s
 - **Superseded (Cluster 4 `misc/` live collision)**: On 2026-12-14 (working tree on top of `haisenberg-creator/skills@d6d60fc`), `sync-skills.ps1` was updated to exclude `misc/` and `deprecated/` and re-synced `.agents/skills/` (62 active skills, 0 `misc/` skills present), resolving the live `setup-pre-commit` vs `setup-guardrails` and `git-guardrails-claude-code` vs `commit-and-push` trigger collisions.
 - **Still open for Track 2/3**: ADR 0003 re-bucketing of 5 fork-added skills, folding/retiring `execute-tickets`, and Track 3 design portfolio consolidation and trigger tuning.
 
+## Track 2 Remediation Update (2026-12-14)
+
+Source: Track 2 Re-Bucketing Engineer subagent (`4f0922db-6303-4ec9-b30a-01ec914d0afc`), applied on top of `haisenberg-creator/skills@2e3580e` on 2026-12-14:
+
+- **Superseded (Cluster 3 `execute-tickets` duplicate)**: `Required skills` subagent routing was folded into `skills/engineering/implement-spec/SKILL.md` (Step 4), and `skills/engineering/execute-tickets/` was deleted.
+- **Superseded (ADR 0003 bucket isolation drift)**: All 5 fork-added skills were isolated from upstream buckets (`create-github-release`, `commit-and-push`, `grill-with-ui` moved to `skills/custom/`; `precision-prototype` moved to `skills/design/`; `execute-tickets` retired). Upstream `engineering/` (20) and `in-progress/` (9) returned to 100% upstream skill membership.
+- **Still open for Track 3**: Design skill saturation (Cluster 1, 2, 6), `verification-tiers` web-app scoping (Cluster 5), and `taste-skill`/`redesign-skill` folder-vs-name alignment.
+
 ## Related Pages
 
 - [Wiki Index](./index.md)

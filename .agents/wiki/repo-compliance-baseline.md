@@ -38,7 +38,7 @@ At `haisenberg-creator/skills@d6d60fc`, 10 upstream `SKILL.md` files carried sem
 
 ## Track 1 Remediation Update (2026-12-14)
 
-Sources: Track 1A subagent (`96dd5dc8-bb16-44d8-8bdf-5b7eb7d0b086`) and Track 1B subagent (`476ec7eb-288d-4d87-b308-8b7e90d64852`), applied on top of `haisenberg-creator/skills@d6d60fc` (uncommitted working tree as of 2026-12-14):
+Sources: Track 1A subagent (`96dd5dc8-bb16-44d8-8bdf-5b7eb7d0b086`) and Track 1B subagent (`476ec7eb-288d-4d87-b308-8b7e90d64852`), committed at `haisenberg-creator/skills@2e3580e` on 2026-12-14:
 
 - **Superseded (BOM failure #1)**: All 12 `skills/design/*/SKILL.md` UTF-8 BOMs were stripped; `node scripts/check-frontmatter.mjs` exited `0` (`All SKILL.md frontmatter parses.`).
 - **Superseded (Fresh-context gap #5)**: Explicit fresh-context wording was added to `skills/in-progress/grill-with-ui/SKILL.md` and `skills/engineering/wayfinder/SKILL.md:77`.
@@ -47,6 +47,16 @@ Sources: Track 1A subagent (`96dd5dc8-bb16-44d8-8bdf-5b7eb7d0b086`) and Track 1B
 - **Discovered invariant (`presets.json` + `cli/index.js`)**: On 2026-12-14, Track 1B verified that `cli/index.js` (`findSkillSourceDir`) matches `presets.json` entries by bare skill directory name (`entry.name === skillName`), not bucket-prefixed paths.
 - **Superseded (Missing `skills/custom/README.md` and 11 fork em-dashes)**: Created `skills/custom/README.md` and rewrote all 11 em-dashes in `docs/agents/domain.md`, `docs/agents/issue-tracker.md`, `.agents/rules/pro-max-design.md`, and `pro-max-design.template.md`.
 - **Still open for Track 2/3**: Stray `skills/create-github-release/` placement, `execute-tickets` manifest/docs/router drift, `docs/engineering/commit-and-push.md` compliance, `taste-skill`/`redesign-skill` folder-vs-name mismatches, and `marketplace.json` description.
+
+## Track 2 Remediation Update (2026-12-14)
+
+Source: Track 2 Re-Bucketing Engineer subagent (`4f0922db-6303-4ec9-b30a-01ec914d0afc`), applied on top of `haisenberg-creator/skills@2e3580e` on 2026-12-14:
+
+- **Superseded (Stray skill #2)**: Moved `skills/create-github-release/` to `skills/custom/create-github-release/`. Zero stray folders remained under `skills/`.
+- **Superseded (`execute-tickets` drift #3 and promoted docs failures #4)**: Folded `Required skills` subagent routing into `skills/engineering/implement-spec/SKILL.md`, deleted `skills/engineering/execute-tickets/` and `docs/engineering/execute-tickets.md`, moved `commit-and-push` and `grill-with-ui` to `skills/custom/`, moved `precision-prototype` to `skills/design/`, and deleted fork-only `docs/engineering/commit-and-push.md` and `docs/engineering/precision-prototype.md`.
+- **Superseded (Manifest and README parity)**: `.claude-plugin/plugin.json`, top-level `README.md`, `skills/engineering/README.md` (20), `skills/productivity/README.md` (7), and `docs/{engineering,productivity}/` reached 1-to-1 parity across all 27 promoted upstream skills. Top-level `"description"` was restored in `.claude-plugin/marketplace.json`.
+- **Bucket inventory after Track 2 (65 total, 61 synced to `.agents/skills/`)**: `engineering/` 20, `productivity/` 7, `in-progress/` 9, `misc/` 4, `deprecated/` 0, `custom/` 8, `design/` 17. All bucket `README.md` files and `presets.json` matched on disk 1-to-1.
+- **Still open for Track 3 and tooling**: `taste-skill`/`redesign-skill` folder-vs-name mismatches, design portfolio consolidation and trigger tuning, unconditional Playwright gating for non-web repos, and a unified `scripts/audit-skills.mjs` compliance script.
 
 ## Related Pages
 

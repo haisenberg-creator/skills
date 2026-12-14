@@ -1769,16 +1769,14 @@
             })
         );
         if (lk) return;
-        main
-          .querySelectorAll(".opt:not(.text-answer)")
-          .forEach(
-            (o) =>
-              (o.onclick = () =>
-                stageAnswer(q.id, {
-                  kind: o.dataset.opt === rec.option ? "accept" : "option",
-                  option: o.dataset.opt,
-                }))
-          );
+        main.querySelectorAll(".opt:not(.text-answer)").forEach(
+          (o) =>
+            (o.onclick = () =>
+              stageAnswer(q.id, {
+                kind: o.dataset.opt === rec.option ? "accept" : "option",
+                option: o.dataset.opt,
+              }))
+        );
         const ex = $("explore");
         if (ex) ex.onclick = () => explore(q.id);
         $("stage-text").onclick = () => {

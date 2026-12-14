@@ -1,6 +1,7 @@
 ---
 name: create-github-release
-description: Create a GitHub release build using GitHub CLI (gh). Use when the user asks to create a release on GitHub, cut a version release, publish release binaries, or ship a tag release.
+description: Create and publish a versioned GitHub release with build artifacts and release notes using GitHub CLI (gh).
+disable-model-invocation: true
 ---
 
 Create and publish a versioned release on GitHub with build artifacts, interactive pre-flight checks, and release notes.
@@ -76,38 +77,37 @@ _Completion Criterion_: Test and build commands complete with exit code 0, and e
 
 ### Step 4: Draft Release Notes & Changelog Update
 
-1. Retrieve git commit logs since the last tag:
+1. Retrieve git commit logs since the last tag (or full log if no tags exist yet):
    ```bash
    git log <last-tag>..HEAD --oneline
    ```
-2. Combine commit history with GitHub CLI auto-generated notes draft:
+2. Optionally fetch GitHub's auto-generated release notes draft without creating a release yet (include `-f previous_tag_name=<last-tag>` when a previous tag exists):
    ```bash
-   gh release create <tag> --generate-notes --draft
+   gh api repos/{owner}/{repo}/releases/generate-notes -f tag_name=<tag> --jq .body
    ```
 3. Format structured release notes into:
    - **Highlights & Features**
    - **Bug Fixes**
    - **Breaking Changes** (if any)
-4. Present draft release notes to user for review/edits.
-5. If `CHANGELOG.md` exists in repository root, append the approved release notes section under the new version header.
-6. If agreed during the interview, invoke the `commit-and-push` skill to commit local changes and changelog updates to the remote repository.
+4. Present draft release notes to the user for review and edits.
+5. Write the approved release notes to a temporary notes file (for example, `.git/release-notes-<tag>.md` or a system temp file) so Step 5 can pass it via `--notes-file`.
+6. If `CHANGELOG.md` exists in repository root, add the approved release notes section under the new version header.
+7. If agreed during the interview, Call the Skill tool with "commit-and-push" to commit local changes and changelog updates to the remote repository before creating the release.
 
-_Completion Criterion_: Release notes drafted, approved by user, saved to temporary file, and committed/pushed if selected.
+_Completion Criterion_: Release notes drafted, approved by user, written to the temporary notes file, and committed/pushed if selected.
 
 ---
 
 ### Step 5: Publish GitHub Release
 
-1. Execute the `gh release create` command with verified options:
+1. Create the GitHub release once using the verified options and the notes file written in Step 4:
    ```bash
    gh release create <tag> <artifact-paths...> --title "<tag>" --notes-file <notes-file-path> [--prerelease] [--draft]
    ```
-2. Push git tag to remote if not automatically pushed by `gh`:
-   ```bash
-   git push origin <tag>
-   ```
+2. Remove the temporary notes file after the release is created.
+3. For non-draft releases, confirm the git tag exists on the remote (push it with `git push origin <tag>` only if a local tag was created separately and not pushed by `gh`; skip pushing a tag for `--draft` releases).
 
-_Completion Criterion_: `gh release create` command completes with exit code 0.
+_Completion Criterion_: `gh release create` command completes with exit code 0 and temporary notes file is cleaned up.
 
 ---
 

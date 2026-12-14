@@ -1,0 +1,3 @@
+interface:
+  display_name: "Commit and Push"
+  short_description: "Audit local changes, commit cleanly, sync with remote, and push"

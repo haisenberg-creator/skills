@@ -1,0 +1,5 @@
+interface:
+  display_name: "Create GitHub Release"
+  short_description: "Build artifacts, draft release notes, and publish a GitHub release"
+policy:
+  allow_implicit_invocation: false

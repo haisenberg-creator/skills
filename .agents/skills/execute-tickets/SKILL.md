@@ -22,9 +22,9 @@ The **frontier** is the set of tickets that are not yet "Done" and have no uncom
 
 Pick one ticket from the frontier. Read its **Required skills** and **Verify** fields. Start every sub-agent with a fresh context window, with a prompt tailored to those skills:
 
-- For standard engineering (`implement`):
+- For standard engineering tickets:
 
-  > "Read ticket <ticket-reference>. Create an implementation plan. Then apply the `implement` skill (honoring the ticket's `Verify:` tier via `verification-tiers`, running `tdd` within budget for Tiers 2 and 3, running typechecks and lint, verifying the Playwright Journey with `verify-web-app`, and committing your work). Once the code is committed, report back as Done."
+  > "Read ticket <ticket-reference>. Create a concise implementation plan, then implement the ticket directly: honor the ticket's `Verify:` tier via `verification-tiers`, call the Skill tool with `tdd` within budget for Tiers 2 and 3, run typechecks and lint, call the Skill tool with `verify-web-app` when applicable to prove the Playwright Journey, and commit your work. Once the code is committed, summarize what changed and report back as Done."
 
 - For UI/UX design or polish (`design-taste-frontend`, `emil-design-eng`):
 

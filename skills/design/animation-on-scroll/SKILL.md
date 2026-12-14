@@ -36,6 +36,15 @@ description: Create an on-scroll animation trigger using IntersectionObserver wi
       .animate-on-scroll { animation-play-state: paused !important; }
       /* Activated by JS */
       .animate-on-scroll.animate { animation-play-state: running !important; }
+      /* Reduced motion: keep paused opacity: 0 elements immediately visible */
+      @media (prefers-reduced-motion: reduce) {
+        .animate-on-scroll {
+          animation: none !important;
+          opacity: 1 !important;
+          transform: none !important;
+          filter: none !important;
+        }
+      }
     `;
     document.head.appendChild(style);
 
@@ -48,6 +57,11 @@ description: Create an on-scroll animation trigger using IntersectionObserver wi
             if (entry.isIntersecting) {
               entry.target.classList.add("animate");
               if (once) window.__inViewIO.unobserve(entry.target);
+            } else if (!once && entry.target.classList.contains("animate")) {
+              entry.target.classList.remove("animate");
+              entry.target.style.animation = "none";
+              void entry.target.offsetWidth;
+              entry.target.style.animation = "";
             }
           });
         },
@@ -104,7 +118,8 @@ description: Create an on-scroll animation trigger using IntersectionObserver wi
 ## Customization knobs
 
 - Trigger: adjust `threshold` and `rootMargin` for earlier/later reveals.
-- Repeat: set `once = false` to allow replays when re-entering.
+- Repeat: set `once = false` to allow replays when re-entering (removes `.animate` and resets the animation on exit).
+- Reduced motion: `@media (prefers-reduced-motion: reduce)` disables the animation and forces `opacity: 1` so paused elements never stay hidden.
 - Motion: tweak `translateY` and `blur` in keyframes.
 - Timing: change duration and delay in the Tailwind animation value.
 

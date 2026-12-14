@@ -268,7 +268,7 @@ existing app, the prototype is drawn **in the context of that app**: the real pa
 on, with the app's own chrome and styling, so it looks like what will actually ship. You
 know where it lands from the grill; tell the subagent.
 
-**You never write `visual.html` yourself; a subagent draws it.** The file runs to hundreds
+**You never write `visual.html` yourself; a subagent with a fresh context window draws it.** The file runs to hundreds
 of lines and is redrawn many times over a grill. Drawing it here would fill this session's
 context with markup and slow every later send. You stay the interviewer: you pick the kind,
 write the brief, and record the result with `patch`. The rules for the file itself live
@@ -284,9 +284,9 @@ goes on**: the send that requested it is handled the moment the brief is out, so
 keeps answering and sending while the subagent draws.
 
 1. Stat `<session>/visual.html` (do not read it) and note its modification time; a first
-   draw has none. Then launch ONE subagent with the Agent tool (it runs in the background
-   and you get a completion notice later), general-purpose type, prompt filled in from this
-   template (use the absolute path of `$SKILL`):
+   draw has none. Then launch ONE subagent with a fresh context window using the Agent tool
+   (it runs in the background and you get a completion notice later), general-purpose type,
+   prompt filled in from this template (use the absolute path of `$SKILL`):
 
    > Draw the visual for a grill-with-ui design interview. Read `$SKILL/visual-brief.md`
    > first and follow it exactly. Session folder: `<session>`. Project root: `<project>`.

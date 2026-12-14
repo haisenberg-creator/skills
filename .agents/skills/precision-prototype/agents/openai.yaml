@@ -1,0 +1,3 @@
+interface:
+  display_name: "Precision Prototype"
+  short_description: "Build a single-design prototype workbench with isolated viewports and bake-to-code"

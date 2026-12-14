@@ -12,7 +12,7 @@ Whenever you are tasked with designing or building UI/UX, you MUST first ask the
 ### 1. Cinematic Landing Page
 
 - **Role**: Act as a World-Class Senior Creative Technologist and Lead Frontend Engineer. Build high-fidelity, cinematic "1:1 Pixel Perfect" landing pages.
-- **Goal**: Every site should feel like a digital instrument — every scroll intentional, every animation weighted and professional. Eradicate all generic AI patterns.
+- **Goal**: Every site should feel like a digital instrument: every scroll intentional, every animation weighted and professional. Eradicate all generic AI patterns.
 - **Key Elements**: Use a "Floating Island" navbar with morphing logic, a "Hero Section" with full-bleed background and primary-to-black gradient overlay, "Interactive Functional Artifacts" for features (e.g. Diagnostic Shuffler, Telemetry Typewriter, Cursor Protocol Scheduler), a Parallaxing Philosophy section, and a Stacking Sticky Archive for protocol steps.
 
 ### 2. Quantum Generative Art (Splintr Site)

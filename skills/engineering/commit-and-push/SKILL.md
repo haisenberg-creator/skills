@@ -1,6 +1,6 @@
 ---
 name: commit-and-push
-description: Audit local changes, pull latest remote updates, compose a descriptive commit message with rationale and scope, and push to remote. Use when the user asks to commit, push code, sync changes with remote, or ship work.
+description: Audit local changes, commit them with a descriptive message, pull latest remote updates, and push to remote. Use when the user asks to commit, push code, sync changes with remote, or ship work.
 ---
 
 # Commit and Push
@@ -9,15 +9,7 @@ Safely package local changes into descriptive, atomic commits and synchronize wi
 
 ## Steps
 
-### 1. Remote Synchronization
-
-Pull incoming changes from the remote tracking branch before committing local work to prevent split histories or push conflicts.
-
-- Fetch remote updates: `git fetch`
-- Pull changes from remote: `git pull --rebase` (or `git pull` if standard merge is preferred)
-- **Completion criterion**: Local branch is up to date with remote tracking branch, with any pull conflicts resolved.
-
-### 2. Working Tree Audit
+### 1. Working Tree Audit
 
 Examine all modified, added, deleted, and untracked files to build full context on what changed and why.
 
@@ -25,7 +17,7 @@ Examine all modified, added, deleted, and untracked files to build full context 
 - Run `git diff` for unstaged changes and `git diff --staged` for staged changes.
 - **Completion criterion**: Every changed file and diff chunk is categorized into staged work, ignored scratch files, or uncommitted files.
 
-### 3. Selective Staging & Safety Filter
+### 2. Selective Staging & Safety Filter
 
 Stage deliberate changes while guarding against committing temporary files or sensitive material.
 
@@ -33,7 +25,7 @@ Stage deliberate changes while guarding against committing temporary files or se
 - Stage intended files explicitly (`git add <file1> <file2>` or `git add .` after verification).
 - **Completion criterion**: Staging index contains strictly intended changes; no secret or scratch files present.
 
-### 4. Descriptive Commit Message Formulation
+### 3. Descriptive Commit Message Formulation
 
 Construct a clear commit message consisting of an imperative summary header and a detailed body explaining motivation and scope.
 
@@ -44,6 +36,15 @@ Construct a clear commit message consisting of an imperative summary header and 
   - **Context/Issues**: References to issue numbers or breaking changes if applicable.
 - Execute commit: `git commit -m "<header>" -m "<body>"`
 - **Completion criterion**: Commit is created locally, and `git log -n 1` shows the descriptive header and body.
+
+### 4. Remote Synchronization
+
+Pull incoming changes from the remote tracking branch after committing local work so rebase operates on committed history instead of failing on a dirty working tree.
+
+- Fetch remote updates: `git fetch`
+- Rebase local commits onto the remote tracking branch: `git pull --rebase` (add `--autostash` if unrelated unstaged changes were intentionally left uncommitted, or use `git pull` if a merge commit is preferred).
+- Resolve any conflicts before proceeding.
+- **Completion criterion**: Local branch is up to date with the remote tracking branch, with any pull conflicts resolved.
 
 ### 5. Remote Push & Verification
 

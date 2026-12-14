@@ -21,13 +21,19 @@ $localAgentsDir = if ($TargetDir) {
 Write-Host "Syncing skills to $localAgentsDir..."
 
 If (Test-Path $localAgentsDir) {
-    Remove-Item -Recurse -Force "$localAgentsDir\*" -ErrorAction SilentlyContinue
+    Get-ChildItem -Path $localAgentsDir -Force | Remove-Item -Recurse -Force
 } Else {
     New-Item -ItemType Directory -Path $localAgentsDir -Force | Out-Null
 }
 
-# Find all skill directories (directories containing SKILL.md)
-$skillFiles = Get-ChildItem -Path $sourceDir -Recurse -Filter "SKILL.md" -File
+# Find all active skill directories (directories containing SKILL.md),
+# excluding deprecated, misc, and node_modules (matching scripts/link-skills.sh).
+$excludedSegments = @("deprecated", "misc", "node_modules")
+$skillFiles = Get-ChildItem -Path $sourceDir -Recurse -Filter "SKILL.md" -File | Where-Object {
+    $relativePath = $_.FullName.Substring($sourceDir.Length).TrimStart('\', '/')
+    $segments = $relativePath -split '[\\/]'
+    -not ($segments | Where-Object { $excludedSegments -contains $_ })
+}
 
 $count = 0
 foreach ($skillFile in $skillFiles) {

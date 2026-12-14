@@ -1,0 +1,5 @@
+interface:
+  display_name: "Visual Prototype"
+  short_description: "Build genuinely different UI variants behind a live visual picker"
+policy:
+  allow_implicit_invocation: false

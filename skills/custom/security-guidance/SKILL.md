@@ -1,11 +1,11 @@
 ---
 name: security-guidance
-description: Perform real-time or on-demand security audits, scan for top vulnerability classes (OWASP Top 10, CWE Top 25, hardcoded secrets, injection, XSS, SSRF, IDOR), and apply secure-by-default mitigations. Use when the user requests a security review, vulnerability scan, security audit, code hardening, or asks to check code for security issues.
+description: Audit code and diffs for security vulnerabilities (OWASP Top 10, CWE Top 25, hardcoded secrets, injection, XSS, SSRF, IDOR) and propose mitigations. Use only when the user explicitly requests a security review, vulnerability scan, security audit, or code hardening (not general PR or branch code reviews).
 ---
 
 # Security Guidance & Code Audit
 
-This skill provides a multi-layer security auditing framework to detect, prevent, and remediate security vulnerabilities across code changes and project assets.
+This skill provides a multi-layer security auditing framework to detect, report, and (with user approval) remediate security vulnerabilities across code changes and project assets.
 
 ---
 
@@ -86,12 +86,17 @@ When recommending dependencies or refactoring code, prefer proven secure-by-defa
 When requested to run a security audit:
 
 1. **Scope Determination**:
-   - Identify the files/directories or git range (`git diff main...HEAD`).
+   - Identify the target files, directories, or git diff range. For branch diffs, detect the default branch dynamically using `git symbolic-ref refs/remotes/origin/HEAD` (falling back to `main`, then `master`), and compare `<default-branch>...HEAD` plus any relevant working-tree changes.
+   - **Completion criterion**: Target file list or resolved git diff range is identified and non-empty.
 2. **Scan & Identify**:
-   - Trace all user input entry points (APIs, UI forms, CLI args, file uploads).
-   - Check against the Vulnerability Classes listed above.
+   - Trace all user input entry points (APIs, UI forms, CLI args, file uploads) to sinks.
+   - Evaluate the scope across the Core Review Tiers and Vulnerability Classes listed above.
+   - **Completion criterion**: Every entry point and modified file in scope is checked against all six vulnerability classes (A-F).
 3. **Report & Prioritize**:
-   - Categorize findings by severity (**Critical**, **High**, **Medium**, **Low**).
-   - Provide concrete proof-of-concept snippets showing the vulnerable code alongside the secure replacement.
-4. **Remediate**:
-   - Apply fixes cleanly without altering intended business logic or introducing breaking changes.
+   - Categorize findings by severity (**Critical**, **High**, **Medium**, **Low**) with file paths, line numbers, risk explanation, and concrete vulnerable-vs-secure replacement snippets.
+   - If no findings are identified, state the audited scope and confirm no vulnerabilities were detected.
+   - **Completion criterion**: Complete prioritized report (or clean-audit confirmation) is delivered to the user before any code edits occur.
+4. **Confirm & Remediate**:
+   - Ask the user for confirmation and which findings to fix before modifying any code.
+   - Once confirmed, apply only the approved fixes cleanly without altering intended business logic or introducing breaking changes, and re-verify the modified code.
+   - **Completion criterion**: Either the user declines edits and the audit concludes read-only, or every user-approved fix is applied and verified.

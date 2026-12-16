@@ -1,6 +1,6 @@
 ---
 name: commit-and-push
-description: Audit local changes, commit them with a descriptive message, pull latest remote updates, and push to remote. Use when the user asks to commit, push code, sync changes with remote, or ship work.
+description: Audit local changes, commit them with a descriptive message, pull latest remote updates, and push to remote. Use when the user asks to commit, push code, or sync git changes with a remote.
 ---
 
 # Commit and Push

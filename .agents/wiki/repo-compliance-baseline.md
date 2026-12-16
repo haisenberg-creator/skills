@@ -50,13 +50,22 @@ Sources: Track 1A subagent (`96dd5dc8-bb16-44d8-8bdf-5b7eb7d0b086`) and Track 1B
 
 ## Track 2 Remediation Update (2026-12-14)
 
-Source: Track 2 Re-Bucketing Engineer subagent (`4f0922db-6303-4ec9-b30a-01ec914d0afc`), applied on top of `haisenberg-creator/skills@2e3580e` on 2026-12-14:
+Source: Track 2 Re-Bucketing Engineer subagent (`4f0922db-6303-4ec9-b30a-01ec914d0afc`), committed at `haisenberg-creator/skills@c217673` on 2026-12-14:
 
 - **Superseded (Stray skill #2)**: Moved `skills/create-github-release/` to `skills/custom/create-github-release/`. Zero stray folders remained under `skills/`.
 - **Superseded (`execute-tickets` drift #3 and promoted docs failures #4)**: Folded `Required skills` subagent routing into `skills/engineering/implement-spec/SKILL.md`, deleted `skills/engineering/execute-tickets/` and `docs/engineering/execute-tickets.md`, moved `commit-and-push` and `grill-with-ui` to `skills/custom/`, moved `precision-prototype` to `skills/design/`, and deleted fork-only `docs/engineering/commit-and-push.md` and `docs/engineering/precision-prototype.md`.
 - **Superseded (Manifest and README parity)**: `.claude-plugin/plugin.json`, top-level `README.md`, `skills/engineering/README.md` (20), `skills/productivity/README.md` (7), and `docs/{engineering,productivity}/` reached 1-to-1 parity across all 27 promoted upstream skills. Top-level `"description"` was restored in `.claude-plugin/marketplace.json`.
 - **Bucket inventory after Track 2 (65 total, 61 synced to `.agents/skills/`)**: `engineering/` 20, `productivity/` 7, `in-progress/` 9, `misc/` 4, `deprecated/` 0, `custom/` 8, `design/` 17. All bucket `README.md` files and `presets.json` matched on disk 1-to-1.
 - **Still open for Track 3 and tooling**: `taste-skill`/`redesign-skill` folder-vs-name mismatches, design portfolio consolidation and trigger tuning, unconditional Playwright gating for non-web repos, and a unified `scripts/audit-skills.mjs` compliance script.
+
+## Track 3 Remediation Update (2026-12-16)
+
+Sources: Track 3a (`28b8ecaa-842e-480e-9d6f-07e47145c3fa`, `ef28a776-4557-44b9-a717-8da85ca68a34`) committed at `haisenberg-creator/skills@04acd16`, Track 3b (`e92fd844-d9a9-44bb-80a6-a454cd3d0485`) committed at `haisenberg-creator/skills@cd663fb`, and Track 3c (`db34531e-9a50-41f0-8478-1e2e4275af5e`) committed at `haisenberg-creator/skills@ccacce4` on 2026-12-16:
+
+- **Superseded (folder vs frontmatter name mismatch)**: Renamed `taste-skill` frontmatter `name:` to `taste-skill` and updated `skills/engineering/to-tickets/SKILL.md` (`design-taste-frontend` -> `taste-skill`); retired `redesign-skill` and `visual-prototype` into `skills/deprecated/` (`skills/deprecated/README.md` updated).
+- **Superseded (`skills/design/` `agents/openai.yaml` parity)**: All 15 remaining active `skills/design/` skills carry matching `agents/openai.yaml` files (6 model-invoked, 9 user-invoked with `allow_implicit_invocation: false`). Added a `Source` provenance column to `skills/design/README.md`.
+- **Bucket inventory at `haisenberg-creator/skills@ccacce4`**: 65 total skills across buckets (`engineering/` 20, `productivity/` 7, `in-progress/` 9, `misc/` 4, `deprecated/` 2, `custom/` 8, `design/` 15), with **59** active skills synced in `.agents/skills/` (0 `misc/`, 0 `deprecated/`, 0 stale retired folders).
+- **Still open for Track 4 / future**: Unified `scripts/audit-skills.mjs` compliance script, plus upstream `in-progress/chief-of-staff` cross-bucket links and `grill-with-ui` 502-line progressive disclosure (if desired later).
 
 ## Related Pages
 

@@ -46,11 +46,19 @@ As of `haisenberg-creator/skills@d6d60fc`, five fork-added skills sat outside `s
 
 ## Track 2 Remediation Update (2026-12-14)
 
-Source: Track 2 Re-Bucketing Engineer subagent (`4f0922db-6303-4ec9-b30a-01ec914d0afc`), applied on top of `haisenberg-creator/skills@2e3580e` on 2026-12-14:
+Source: Track 2 Re-Bucketing Engineer subagent (`4f0922db-6303-4ec9-b30a-01ec914d0afc`), committed at `haisenberg-creator/skills@c217673` on 2026-12-14:
 
 - **Superseded (Cluster 3 `execute-tickets` duplicate)**: `Required skills` subagent routing was folded into `skills/engineering/implement-spec/SKILL.md` (Step 4), and `skills/engineering/execute-tickets/` was deleted.
 - **Superseded (ADR 0003 bucket isolation drift)**: All 5 fork-added skills were isolated from upstream buckets (`create-github-release`, `commit-and-push`, `grill-with-ui` moved to `skills/custom/`; `precision-prototype` moved to `skills/design/`; `execute-tickets` retired). Upstream `engineering/` (20) and `in-progress/` (9) returned to 100% upstream skill membership.
 - **Still open for Track 3**: Design skill saturation (Cluster 1, 2, 6), `verification-tiers` web-app scoping (Cluster 5), and `taste-skill`/`redesign-skill` folder-vs-name alignment.
+
+## Track 3 Remediation Update (2026-12-16)
+
+Sources: Track 3a (`04acd16`), Track 3b (`cd663fb`), and Track 3c (`ccacce4`) on 2026-12-16:
+
+- **Superseded (Cluster 1 and 6 design collision)**: Active `skills/design/` dropped from 17 to 15 (`visual-prototype` and `redesign-skill` moved to `skills/deprecated/`), with **6** model-invoked skills (`impeccable` for general UI/redesign/polish, `landing-page-design` narrowed to conversion marketing landings, `build-awwwards-quality-sites` for explicit cinematic sites, `video-to-superprompt`, `gsap`, `threejs`) and **9** user-invoked specialists (`taste-skill`, `emil-design-eng`, `precision-prototype`, `pick-ui-library`, `design-first-ui-prompting`, `animation-on-scroll`, `progressive-blur`, `3d-ultra-realistic-water`, `3d-underwater-god-rays`). `ask-matt` `## The Design Flow` was rewritten to match.
+- **Superseded (Cluster 5 Playwright gating)**: `skills/custom/verification-tiers/SKILL.md` now gates Playwright Journeys (`verify-web-app`) strictly to repos serving a browser UI. Planning skills (`to-spec`, `to-tickets`) emit `Verify: ... + Journey` vs `Verify: ... | tests only` once, and `implement`, `implement-spec`, and `code-review` honor that `Verify:` line.
+- **Superseded (Cluster 7/8 trigger bleed)**: `skills/custom/security-guidance/SKILL.md` triggers only on explicit security/OWASP/hardening requests (excluding general `code-review`), asks before editing code, and detects the default branch dynamically; `skills/custom/commit-and-push/SKILL.md` dropped `"ship"` so `create-github-release` owns release triggers.
 
 ## Related Pages
 

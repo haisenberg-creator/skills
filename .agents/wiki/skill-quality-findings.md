@@ -63,6 +63,15 @@ Sources: Track 1A subagent (`96dd5dc8-bb16-44d8-8bdf-5b7eb7d0b086`) and Track 1B
   8. `skills/design/3d-underwater-god-rays/SKILL.md`: Escaped `\|` pipes in constants table rows (lines 67 and 73).
 - **Still open for Track 2/3**: Monolith bloat (`taste-skill`, `emil-design-eng`, `grill-with-ui`, `landing-page-design`), `chief-of-staff` cross-bucket relative links, `wayfinder` nested `research` recursion, nonexistent sibling refs, and unconditional Playwright coupling in non-web repos.
 
+## Track 3 Remediation Update (2026-12-16)
+
+Sources: Track 3a (`04acd16`) and Track 3b/3c (`cd663fb`, `ccacce4`) on 2026-12-16:
+
+- **Superseded (vendored contradictions and traps)**: Fixed `impeccable` truncated description; fixed `landing-page-design` (`transition-[transform,opacity]`, `prefers-reduced-motion`, hyphen ban clarification, `impeccable` companion ref, list formatting); fixed `taste-skill` (`name: taste-skill`, `transition: all` -> `transform`/`opacity`, `window.matchMedia` in GSAP skeletons, aligned scroll-cue and header rules, removed missing `blocks/` path); fixed `emil-design-eng` (removed `animations.dev` promo refusal trap, aligned 250ms toast with `<300ms` rule, updated `framer-motion` import to `motion/react`). Vendored monoliths (`taste-skill`, `emil-design-eng`) were switched to user-invoked so size is opt-in.
+- **Superseded (owned design quality fixes)**: Collapsed `progressive-blur` duplicated CSS with `-webkit-` prefixes; replaced `gsap` global `ScrollTrigger.getAll()` kill with `gsap.context()` and `gsap.matchMedia()`; added GPU disposal, `document.hidden`, resize guard, and reduced-motion to `threejs`; removed nonexistent sibling skill refs and hardcoded author paths in `3d-ultra-realistic-water` and `3d-underwater-god-rays` `demo/build.mjs`; linked `REFERENCES.md` in `gsap`, `threejs`, and `design-first-ui-prompting` and deleted stale `ARTICLE.md`; added cross-platform temp dir and `ffmpeg`/`ffprobe` checks to `video-to-superprompt`; clarified `build-awwwards-quality-sites` `Aura.build` and Skill-tool usage.
+- **Superseded (unconditional Playwright coupling)**: Gated `verify-web-app` Journeys to browser-UI repos via `verification-tiers`, `to-spec`, `to-tickets`, `implement`, `implement-spec`, and `code-review`.
+- **Still open (non-design / upstream)**: `grill-with-ui` 502L progressive disclosure, `chief-of-staff` cross-bucket `../` links, `wayfinder` nested `research` recursion, and `teach` internal contradictions.
+
 ## Related Pages
 
 - [Wiki Index](./index.md)

@@ -69,7 +69,7 @@ Issue both sub-agent calls together, in the foreground, and aggregate the report
 
 - Both diff commands and the commit list.
 - The path or fetched contents of the spec.
-- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong; (d) whether the added tests respect the ticket or spec's `Verify:` tier test budget and whether the Playwright Journey asserts the declared `proof:`. Quote the spec line for each finding. Under 400 words."
+- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong; (d) whether the added tests respect the ticket or spec's `Verify:` tier test budget and declared proof (checking Playwright Journey `proof:` only when `Verify:` calls for `+ Journey`, accepting automated tests/checks when `tests only`, or calling the Skill tool with \"verification-tiers\" to check the repo if no `Verify:` line was specified). Quote the spec line for each finding. Under 400 words."
 
 If the spec is missing, skip the Spec sub-agent and note this in the final report.
 

@@ -37,7 +37,7 @@ Break the work into **tracer bullet** tickets.
 
 Give each ticket its **blocking edges**: the other tickets that must complete before it can start. A ticket with no blockers can start immediately.
 
-Call the Skill tool with "verification-tiers" and assign each ticket a **Verify** line naming its verification tier (`tier 1 (runtime-only)`, `tier 2 (regression)`, or `tier 3 (seam)`), its public test `seam` (for tiers 2 and 3), its target Playwright `journey`, and its observable `proof`.
+Call the Skill tool with "verification-tiers" to determine whether the repository serves a browser UI, and assign each ticket a **Verify** line as either `Tier <1|2|3> (<budget>) + Journey` (when the repo serves a browser UI and the change affects UI/user flows, with `journey:` and `proof:`) or `Tier <1|2|3> (<budget>) | tests only` (when non-web repo or no browser UI), plus the public test `seam:` for tiers 2 and 3.
 
 **Wide refactors and exploratory design are exceptions to vertical slicing.**
 
@@ -52,7 +52,7 @@ Present the proposed breakdown as a numbered list. For each ticket, show:
 - **Title**: short descriptive name
 - **Blocked by**: which other tickets (if any) must complete first
 - **What it delivers**: the end-to-end behaviour this ticket makes work
-- **Verify**: the verification tier, test seam (for tiers 2 and 3), journey, and observable browser proof
+- **Verify**: the verification tier, `+ Journey` or `tests only`, test seam (for tiers 2 and 3), and observable proof
 
 Ask the user:
 
@@ -83,7 +83,7 @@ Do NOT close or modify any parent issue.
 
 **Required skills:** the recommended agent skills to execute this ticket (e.g., `implement` for standard engineering, `prototype` for exploratory UI, or `taste-skill` and `emil-design-eng` for UI/UX interaction/polish).
 
-**Verify:** tier <1|2|3> (<runtime-only|regression|seam>) · seam: <public interface, omit for tier 1> · journey: <feature> · proof: <observable end state>
+**Verify:** Tier <1|2|3> (<budget>) + Journey · seam: <public interface, omit for tier 1> · journey: <feature> · proof: <observable end state> (or `Tier <1|2|3> (<budget>) | tests only · seam: <public interface, omit for tier 1> · proof: <check>` when non-web or no browser UI)
 
 **Status:** ready-for-agent
 
@@ -117,7 +117,7 @@ The recommended agent skills to execute this ticket (e.g., `implement` for stand
 
 ## Verify
 
-`tier <1|2|3> (<runtime-only|regression|seam>) · seam: <public interface, omit for tier 1> · journey: <feature> · proof: <observable end state>`
+`Tier <1|2|3> (<budget>) + Journey · seam: <public interface, omit for tier 1> · journey: <feature> · proof: <observable end state>` (or `Tier <1|2|3> (<budget>) | tests only · seam: <public interface, omit for tier 1> · proof: <check>` when non-web or no browser UI)
 
 </issue-template>
 

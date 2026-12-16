@@ -1,6 +1,7 @@
 ---
-name: design-taste-frontend
-description: Anti-slop frontend skill for landing pages, portfolios, and redesigns. The agent reads the brief, infers the right design direction, and ships interfaces that do not look templated. Real design systems when applicable, audit-first on redesigns, strict pre-flight check.
+name: taste-skill
+description: Anti-slop frontend design system for landing pages, portfolios, and redesigns with configurable variance, motion, and density dials.
+disable-model-invocation: true
 ---
 
 # tasteskill: Anti-Slop Frontend Skill
@@ -396,16 +397,15 @@ These are tools, not defaults. Use them when the design read calls for them. **N
 import { useRef, useEffect } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useReducedMotion } from "motion/react";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function StickyStack({ cards }: { cards: React.ReactNode[] }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
 
   useEffect(() => {
-    if (reduce || !ref.current) return;
+    if (!ref.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
       const cardEls = gsap.utils.toArray<HTMLElement>(".stack-card");
       cardEls.forEach((card, i) => {
@@ -432,7 +432,7 @@ export function StickyStack({ cards }: { cards: React.ReactNode[] }) {
       });
     }, ref);
     return () => ctx.revert();
-  }, [reduce]);
+  }, []);
 
   return (
     <div ref={ref} className="relative">
@@ -458,17 +458,16 @@ Critical points: `start: "top top"`, `pin: true`, every card except the last is 
 import { useRef, useEffect } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useReducedMotion } from "motion/react";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function HorizontalPan({ children }: { children: React.ReactNode }) {
   const wrap = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
 
   useEffect(() => {
-    if (reduce || !wrap.current || !track.current) return;
+    if (!wrap.current || !track.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
       const distance = track.current!.scrollWidth - window.innerWidth;
       gsap.to(track.current, {
@@ -485,7 +484,7 @@ export function HorizontalPan({ children }: { children: React.ReactNode }) {
       });
     }, wrap);
     return () => ctx.revert();
-  }, [reduce]);
+  }, []);
 
   return (
     <section ref={wrap} className="relative overflow-hidden">
@@ -594,7 +593,7 @@ NEVER spam arbitrary `z-50` or `z-10`. Use z-index strictly for systemic layer c
 ### MOTION_INTENSITY (Level 1-10)
 
 - **1-3 (Static):** No automatic animations. CSS `:hover` and `:active` states only. `prefers-reduced-motion` is the default mode anyway.
-- **4-7 (Fluid CSS):** `transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1)`. `animation-delay` cascades for load-ins. Focus on `transform` and `opacity`.
+- **4-7 (Fluid CSS):** `transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1)`. `animation-delay` cascades for load-ins. Animate only `transform` and `opacity`.
 - **8-10 (Advanced Choreography):** Complex scroll-triggered reveals, parallax, scroll-driven animation (CSS `animation-timeline` or GSAP ScrollTrigger). Use Motion hooks. **NEVER use `window.addEventListener('scroll')`** - it is a hard ban, not a "prefer-not." See Section 5.D for the allowed alternatives.
 
 ### VISUAL_DENSITY (Level 1-10)
@@ -686,7 +685,7 @@ These patterns came out of real LLM-generated landing-page tests. They are the s
 
 - **NO section-number eyebrows.** `00 / INDEX`, `001 · Capabilities`, `002 · Featured commission`, `06 · how it works`, `05 · The honest table` - banned. Eyebrows should name the topic in plain language, not enumerate.
 - **NO `01 / 4`-style pagination on images or bento tiles.** If the user can count, they don't need the label.
-- **NO `Scroll · 001 Capabilities`-style scroll cues.** A simple arrow or "Scroll" is enough; no section-number prefix.
+- **NO `Scroll · 001 Capabilities`-style scroll cues.** Scroll cues are banned altogether (see below).
 - **NO "Index of Work, 2018 - 2026"-style range labels** as eyebrows. Just say what the section is.
 
 **Separators & dots**
@@ -725,7 +724,7 @@ These patterns came out of real LLM-generated landing-page tests. They are the s
 **Decoration text strips**
 
 - **NO decoration text strip at hero bottom.** Patterns like `BRAND. MOTION. SPATIAL.`, `TYPE / FORM / MOTION`, `DESIGN · BUILD · SHIP`, `ESTD. 2018 · LISBON · BRAND. MOTION. SPATIAL.` as a small mono-caps strip across the bottom of the hero are an agency-portfolio cliché. Banned by default. Only acceptable when the strip carries real, navigable links (sticky bottom nav) or real status info (cookie banner, build info on a docs site).
-- **NO floating top-right sub-text in section headings.** Pattern: section has a giant left-aligned headline; in the top-right corner of the same section header there is a small explainer paragraph floating with no clear alignment to anything else. That floater is the Tell. Either put the sub-text directly under the headline, or build a clean 2-column header (left: headline, right: aligned body), but not a tiny corner paragraph.
+- **NO floating top-right sub-text in section headings.** Pattern: section has a giant left-aligned headline; in the top-right corner of the same section header there is a small explainer paragraph floating with no clear alignment to anything else. That floater is the Tell. Put the sub-text directly under the headline in a vertical stack (per the Split-Header Ban in Section 4.7), or reserve a 2-column header only when the right column holds a real visual or interactive element.
 
 **Lists, dividers and scoring**
 
@@ -761,7 +760,7 @@ This rule is non-negotiable. The agent has historically ignored em-dash limits w
 
 ## 10. REFERENCE VOCABULARY (Pattern Names the Agent Should Know)
 
-This is a vocabulary, not a library. The agent should KNOW these pattern names to communicate about them, design with them in mind, and reach for them when the design read calls for them. **Implementations and code sketches live in the Block Library (Section 12), which is populated iteratively.**
+This is a vocabulary, not a library. The agent should KNOW these pattern names to communicate about them, design with them in mind, and reach for them when the design read calls for them. **An optional project-local Block Library schema is defined in Section 12.**
 
 ### Hero Paradigms
 
@@ -907,16 +906,14 @@ Never modify without explicit user approval:
 
 ---
 
-## 12. THE BLOCK LIBRARY (Contract - Implementations Land Here Iteratively)
+## 12. THE BLOCK LIBRARY (Optional Project-Local Schema)
 
-The Reference Vocabulary (Section 10) names patterns. The Block Library implements them with real props, real motion specs, and real code sketches.
+The Reference Vocabulary (Section 10) names patterns. No prebuilt `blocks/` directory ships inside this skill; when documenting or extracting reusable blocks inside a project (for example under `<project-blocks-dir>/`), follow this schema so every block carries real props, motion specs, and code sketches.
 
-**Status:** schema defined here. Blocks will be added iteratively. Do not freelance new blocks without following this schema.
-
-### 12.A File Location
+### 12.A Folder Layout
 
 ```
-skills/taste-skill/blocks/
+<project-blocks-dir>/
   hero/
     asymmetric-split.md
     editorial-manifesto.md

@@ -1,6 +1,7 @@
 ---
 name: precision-prototype
 description: Build a single, highly-detailed prototype workbench with custom viewports, live in-canvas sync, and bake-to-code persistence after relentlessly interviewing the user.
+disable-model-invocation: true
 ---
 
 # Precision Prototype

@@ -1,6 +1,7 @@
 ---
 name: design-first-ui-prompting
-description: Use when you need design-first, spec-driven, skimmable prompts for UI generation. Covers prompt structure, constraints, variations, typography/spacing rules, and iteration workflow for consistent UI outputs.
+description: Build design-first, spec-driven, skimmable prompts for UI generation with structured layout, typography, color, and constraint rules.
+disable-model-invocation: true
 ---
 
 # Design-First UI Prompting Skill
@@ -119,3 +120,7 @@ Don’t ask the model to “remember” taste.
 - What’s the hierarchy (H1 / sub / CTA)?
 - Which style lane: minimal editorial vs playful 3D vs glass UI?
 - Any must-keep constraints (font vibe, color, spacing, grid)?
+
+## References
+
+- Curated UI, bento grid, Figma community, and icon/logo reference sources in [`REFERENCES.md`](REFERENCES.md).

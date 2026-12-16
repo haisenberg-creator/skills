@@ -80,18 +80,28 @@ Read [PHASE-BOUNDARIES.md](PHASE-BOUNDARIES.md) for the ordered tree: the five q
 
 ## The Design Flow
 
-When the user asks to build UI/UX, explore frontend design, or add rich motion, route them through the design preset skills instead of standard implementation:
+When the user asks to build UI/UX, explore frontend design, or add rich motion, route them through the design preset skills instead of standard implementation. Six are model-invoked (reachable automatically or by name) and nine are user-invoked specialists (reachable only when the user types their name):
 
-- **/impeccable**: Complete design intelligence engine with 24 commands (craft, critique, audit, polish, layout, bolder, quieter, distill). Creates durable PRODUCT.md truth and runs deterministic detectors.
-- **/landing-page-design**: End-to-end playbook for building high-converting marketing landing pages from scratch with structured intake questions, conversion copywriting, and calibrated design tokens.
-- **/build-awwwards-quality-sites**: Art-directs and builds distinctive, motion-rich, cinematic websites with GSAP choreography, smooth-scroll engines, and interactive moments.
-- **/video-to-superprompt**: Turns a screen recording or walkthrough video into a builder-ready recreation prompt.
-- **/taste-skill**: Sets the baseline anti-slop rules, variance dials, and aesthetics for an empty or new UI component.
-- **/redesign-skill**: Use this when the user brings an existing, ugly UI component and asks to make it look premium without breaking markup or logic.
-- **/emil-design-eng**: Runs during final execution to polish components and enforce micro-interaction physics (snappy easings, hover states, scale-downs).
-- **/visual-prototype**: Used when the goal is purely visual. Generates 3 different variations of a UI component so the user can visually select their favorite.
-- **/pick-ui-library**: Helps select accessible, production-ready UI libraries instead of hand-rolling buggy components.
-- **Motion and 3D Primitives** (`/gsap`, `/animation-on-scroll`, `/progressive-blur`, `/threejs`, `/3d-ultra-realistic-water`, `/3d-underwater-god-rays`): Model-invoked visual tools that provide specific technical implementations when building or refining interfaces.
+**Model-invoked (6):**
+
+- **`/impeccable`**: General frontend design, redesign, critique, audit, polish, and refinement across product UI, dashboards, and design systems, backed by durable `PRODUCT.md` / `DESIGN.md` context and deterministic detectors. (Replaces the retired `/redesign-skill`.)
+- **`/landing-page-design`**: Conversion-focused marketing landing pages from scratch with structured intake, offer positioning, conversion copywriting, SEO/AEO, and hero/CTA layout.
+- **`/build-awwwards-quality-sites`**: Art-directs and builds distinctive, motion-rich, cinematic websites with GSAP choreography, smooth-scroll engines, and interactive moments.
+- **`/video-to-superprompt`**: Turns a screen recording or walkthrough video into a builder-ready recreation prompt.
+- **`/gsap`**: High-performance GreenSock animation timelines, ScrollTrigger choreography, and cleanup patterns.
+- **`/threejs`**: WebGL 3D scenes, custom shaders, GLTF loading, responsive canvas setup, and performance patterns.
+
+**User-invoked specialists (9):**
+
+- **`/taste-skill`**: Anti-slop frontend design system for landing pages, portfolios, and redesigns with configurable variance, motion, and density dials.
+- **`/emil-design-eng`**: Component craft and micro-interaction polish (snappy easings, sub-300ms transitions, origin-aware popovers, press feedback).
+- **`/precision-prototype`**: Builds a single, highly-detailed UI prototype workbench with isolated viewports, live in-canvas sync, and bake-to-code persistence after an upfront grilling session. (Use `/impeccable`'s `live` / `generate` commands or `/prototype` instead of the retired `/visual-prototype`.)
+- **`/pick-ui-library`**: Selects accessible, production-ready frontend UI libraries from a curated list instead of hand-rolling fragile primitives.
+- **`/design-first-ui-prompting`**: Turns fuzzy visual ideas into tight, spec-driven, skimmable prompts for consistent UI generation.
+- **`/animation-on-scroll`**: Scroll-reveal animations and sequenced enters built with `IntersectionObserver` and Tailwind-friendly keyframes.
+- **`/progressive-blur`**: Layered CSS `backdrop-filter` and gradient mask overlays for smooth viewport-edge depth.
+- **`/3d-ultra-realistic-water`**: Physically-inspired Three.js ocean shaders with Gerstner waves, Fresnel reflections, wakes, and caustics.
+- **`/3d-underwater-god-rays`**: Volumetric underwater light shafts, caustic streaks, and surface undersides in Three.js.
 
 ## Standalone
 

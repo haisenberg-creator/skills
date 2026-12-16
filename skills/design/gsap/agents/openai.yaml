@@ -1,0 +1,4 @@
+interface:
+  display_name: "GSAP"
+  short_description: "Build and debug GSAP timelines, staggers, and ScrollTrigger sequences"
+  default_prompt: "Use $gsap to implement or debug GSAP timelines, ScrollTrigger sequences, scoped cleanup, and reduced-motion support."

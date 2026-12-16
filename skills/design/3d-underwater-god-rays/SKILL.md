@@ -1,15 +1,12 @@
 ---
 name: 3d-underwater-god-rays
-description: Add volumetric underwater god rays to a Three.js scene, marching one drifting swell field along every view ray at half resolution so the light shafts converge on the sun, parallax with the camera and carry rippling caustic streaks, with a shimmering surface underside, a sun that wobbles through the ripples, and the same light dappling fish as they swim through the beams. Use for underwater scenes, oceans seen from below, aquariums, reefs, kelp forests, diving and shipwreck scenes, schools of fish, sunbeams or light shafts through water, caustics, "rays of light shining through the ocean", or watery ripples on a background. Includes a reusable module and the Blue Hour sardine-school demo.
+description: Add volumetric underwater god rays to a Three.js scene by marching a drifting swell field along every view ray, with rippling caustic streaks, a shimmering surface underside, and dappled fish.
+disable-model-invocation: true
 ---
 
 # 3D Underwater God Rays
 
-Use this when the camera is under the water and the light comes down through it. Reach for a sibling instead in these cases:
-
-- **Sun shafts in air, cut by trees and rooflines:** use `3d-sky-rays`. Its screen-space radial blur of an occlusion mask is the right tool there. It cannot parallax or carry ripples, so under water keep it only as a low companion for fish shadows (Blue Hour runs it at 0.25).
-- **The ocean surface seen from above, with a horizon:** use `3d-ultra-realistic-water`.
-- **Authored shaft planes through one window in a lit interior:** use `3d-wood-lighting-scorecard`.
+Use this when the camera is under the water and the light comes down through it. (For the ocean surface seen from above with a horizon, use `3d-ultra-realistic-water` instead.)
 
 Source: extracted from **Blue Hour**, the living-ocean wallpaper of a Three.js iPhone Duo study. A school of 2,200 Blender sardines turns behind a glass device. The light had to read as sun through water across the whole 38 s camera dolly and on the device's own screen.
 

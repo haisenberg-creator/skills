@@ -1,6 +1,6 @@
 ---
 name: landing-page-design
-description: "Complete system for building high converting landing pages: intake questions, page structure, layout selection, conversion copywriting, SEO, plus strict visual rules for typography, spacing, corner radius, backgrounds, hero layout, icons, and motion. Use this skill whenever building, editing, styling, reviewing, or writing copy for ANY landing page, marketing site, web UI, page section, component, or prototype, even when the user does not mention design, conversion, tokens, or a design system. Always consult it before choosing page sections, headlines, CTAs, fonts, font sizes, spacing values, border radii, background colors, icons, or transitions."
+description: "Build conversion-focused marketing landing pages with structured intake, offer positioning, conversion copywriting, SEO/AEO, and hero/CTA layout. Use when creating or optimizing a marketing landing page or campaign page for a specific offer and audience."
 ---
 
 # Landing Page Design
@@ -13,9 +13,9 @@ This skill has two halves. **Part A** decides what the page says and how it is s
 
 ## Scope
 
-Apply to all web UI work: landing pages, marketing sites, components, dashboards, prototypes, and design reviews. When a rule here conflicts with a framework default, this file wins. When the user's explicit prompt conflicts with a rule, the user wins.
+Apply to conversion-focused marketing landing pages and campaign pages. When a rule here conflicts with a framework default, this file wins. When the user's explicit prompt conflicts with a rule, the user wins.
 
-**Companion skill.** For upgrading an _existing_ site rather than building a new one, use `redesign-existing-projects` ([github.com/elayadesign/redesign-skill](https://github.com/elayadesign/redesign-skill)). It diagnoses generic patterns and defers to this file for every concrete value.
+**Companion skill.** For general app UI, product surfaces, dashboards, or redesigning an existing website or app, call the Skill tool with `"impeccable"`. Use this skill when the surface is a conversion-focused marketing landing page.
 
 ---
 
@@ -63,9 +63,18 @@ If the user cannot answer, make a reasonable assumption, state it in one line, a
 4. One proof signal, logo strip, stat, or short testimonial
 5. Hero visual, product screenshot or video, or a strong illustration
 
-**Mid page (the argument)** 6. Problem to solution, one section 7. Benefits, three to five, outcome driven 8. How it works, three steps 9. Social proof, testimonials or a case study
+**Mid page (the argument)**
 
-**Bottom (objection handling)** 10. FAQ, six to twelve questions 11. Risk reversal, trial, cancel anytime, guarantee 12. Final CTA, identical to the top
+6. Problem to solution, one section
+7. Benefits, three to five, outcome driven
+8. How it works, three steps
+9. Social proof, testimonials or a case study
+
+**Bottom (objection handling)**
+
+10. FAQ, six to twelve questions
+11. Risk reversal, trial, cancel anytime, guarantee
+12. Final CTA, identical to the top
 
 Include the mandatory tagline reveal section from B11 somewhere in the mid page argument, typically right after the hero or after benefits.
 
@@ -111,7 +120,7 @@ Pick one and say why.
 
 **Benefit bullets.** Bold benefit, then the proof or detail. Example: **Faster iteration**, generate three layout variants in one click.
 
-Note: the copy rules in B1 still apply. No hyphens inside sentences, no orphaned words.
+Note: the copy rules in B1 still apply. No em-dashes or en-dashes inside sentences, no orphaned words.
 
 ## A6. Build order
 
@@ -163,7 +172,7 @@ Every visual value must resolve through these rules instead of being invented ad
 
 ### Copy rules
 
-**No hyphens in text.** Do not use `-` inside body copy, headings, or labels. Rewrite the phrase instead.
+**No em-dashes or en-dashes in text.** Never use em-dashes or en-dashes inside body copy, headings, or labels; rewrite with commas, colons, or periods instead. Standard hyphens remain allowed in compound adjectives, phone numbers, and numeric ranges.
 
 **No orphaned words.** A single word must never sit alone on the last line. Apply `text-wrap: balance` for headings and `text-wrap: pretty` for body copy.
 
@@ -266,11 +275,13 @@ This is the one place gradients are used, and only on text, never on the backgro
 
 ## B7. Motion choreography (fluid dynamics)
 
-Never use default transitions. All motion simulates real world mass and spring physics through custom cubic beziers.
+Never use default transitions or `transition-all`. Animate composited properties only (`transition-transform`, `transition-opacity`, or `transition-[transform,opacity]`) with custom cubic beziers that simulate real world mass and spring physics:
 
 ```
-transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)]
+transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.32,0.72,0,1)]
 ```
+
+Honor `@media (prefers-reduced-motion: reduce)` on every animated element: disable transform/translate/blur motion and reduce transitions to quick opacity fades or instant state changes.
 
 ### Fluid island nav
 
@@ -391,14 +402,14 @@ Then build section by section per A6.
 **Visual**
 
 - [ ] Single approved typeface, no italics, no ultra bold
-- [ ] No hyphens in copy, no orphaned words
+- [ ] No em-dashes or en-dashes in copy, no orphaned words
 - [ ] Every font size lands on a Tailwind scale step
 - [ ] Every spacing value comes from the spacing table
 - [ ] Nested radii follow the formula
 - [ ] No single sided card borders, no background gradients
 - [ ] Hero heading and subheading capped at 680px with meaningful line breaks
 - [ ] Icons from Phosphor, Solar, or Iconamoon
-- [ ] Every transition uses a custom cubic bezier, scroll reveals use IntersectionObserver
+- [ ] Every transition animates composited properties (`transform`/`opacity`) with a custom cubic bezier, scroll reveals use IntersectionObserver, and `prefers-reduced-motion` is honored
 - [ ] Tagline reveal section present, minimum two lines, words activate one at a time on scroll
 
 **Content and ship**

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Landing Page Design"
+  short_description: "Conversion-focused marketing landing pages, offer copy, SEO, and hero/CTA layout"
+  default_prompt: "Use $landing-page-design to structure and build a high-converting marketing landing page."

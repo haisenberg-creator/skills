@@ -1,6 +1,7 @@
 // Rebuild demo/index.html from the Pirate Ship Sunset reference.
 //
-//   node demo/build.mjs [path/to/pirate-ship-sunset.html]
+//   node demo/build.mjs <path/to/pirate-ship-sunset.html>
+//   (or set PIRATE_SHIP_REF=<path/to/pirate-ship-sunset.html>)
 //
 // The reference is one self-contained bundle (three.js r169 inlined, so it opens
 // from file://). This keeps its ship, sky, islands, gulls, spray, camera and post
@@ -11,9 +12,15 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const refPath = resolve(
-  process.argv[2] || resolve(here, "../../../pirate-ship-sunset.html")
-);
+const rawRefPath = process.argv[2] || process.env.PIRATE_SHIP_REF;
+if (!rawRefPath) {
+  console.error(
+    "Usage: node demo/build.mjs <path/to/pirate-ship-sunset.html>\n" +
+      "  or set PIRATE_SHIP_REF=<path/to/pirate-ship-sunset.html>"
+  );
+  process.exit(1);
+}
+const refPath = resolve(rawRefPath);
 const read = (p) => readFileSync(resolve(here, p), "utf8");
 let html = readFileSync(refPath, "utf8");
 
@@ -44,7 +51,7 @@ const oceanScript =
 // 1. Head: name the technique and stack, add the interface styles.
 replaceOnce(
   "<title>​</title>",
-  "<title>Ultra-Realistic Water — Three.js · WebGL2 · GLSL</title>\n" +
+  "<title>Ultra-Realistic Water: Three.js · WebGL2 · GLSL</title>\n" +
     '<meta name="description" content="Eight deep-water Gerstner waves shaded per pixel from analytic derivatives, each faded at its own pixel footprint, with Fresnel sky reflection, subsurface light, Jacobian foam and a Kelvin wake.">\n' +
     '<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMiAzMic+PHJlY3Qgd2lkdGg9JzMyJyBoZWlnaHQ9JzMyJyByeD0nNycgZmlsbD0nIzIwMWEzMycvPjxjaXJjbGUgY3g9JzE2JyBjeT0nMTQnIHI9JzUnIGZpbGw9JyNmZmIyN2EnLz48cGF0aCBkPSdNNSAyMWMzLjUtMiA3LjUtMiAxMSAwczcuNSAyIDExIDAnIHN0cm9rZT0nI2Y2ZThkOCcgc3Ryb2tlLXdpZHRoPScyJyBmaWxsPSdub25lJy8+PC9zdmc+">',
   "title"

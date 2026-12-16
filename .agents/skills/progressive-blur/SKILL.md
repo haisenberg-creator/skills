@@ -1,6 +1,7 @@
 ---
 name: progressive-blur
-description: Create a layered CSS progressive blur (top or bottom) using multiple backdrop-filter masks for depth and softness. Use when asked for “progressive blur”, “gradient blur overlay”, or stepped blur masks that fade from an edge of the viewport.
+description: Create a layered CSS progressive blur (top or bottom) using multiple backdrop-filter masks for depth and softness.
+disable-model-invocation: true
 ---
 
 # Progressive Blur Skill
@@ -18,7 +19,7 @@ description: Create a layered CSS progressive blur (top or bottom) using multipl
 - Ensure the background behind it exists (backdrop-filter blurs what is behind).
 - Adjust `z-index` to sit above content but below modals.
 
-## Top blur (from top)
+## Base snippet (top blur)
 
 ```html
 <div class="gradient-blur">
@@ -31,6 +32,7 @@ description: Create a layered CSS progressive blur (top or bottom) using multipl
 </div>
 <style>
   .gradient-blur {
+    --blur-dir: to top;
     position: fixed;
     z-index: 5;
     inset: 0 0 auto 0;
@@ -48,9 +50,17 @@ description: Create a layered CSS progressive blur (top or bottom) using multipl
   .gradient-blur::before {
     content: "";
     z-index: 1;
+    -webkit-backdrop-filter: blur(0.5px);
     backdrop-filter: blur(0.5px);
-    mask: linear-gradient(
-      to top,
+    -webkit-mask-image: linear-gradient(
+      var(--blur-dir),
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 1) 12.5%,
+      rgba(0, 0, 0, 1) 25%,
+      rgba(0, 0, 0, 0) 37.5%
+    );
+    mask-image: linear-gradient(
+      var(--blur-dir),
       rgba(0, 0, 0, 0) 0%,
       rgba(0, 0, 0, 1) 12.5%,
       rgba(0, 0, 0, 1) 25%,
@@ -60,9 +70,17 @@ description: Create a layered CSS progressive blur (top or bottom) using multipl
 
   .gradient-blur > div:nth-of-type(1) {
     z-index: 2;
+    -webkit-backdrop-filter: blur(1px);
     backdrop-filter: blur(1px);
-    mask: linear-gradient(
-      to top,
+    -webkit-mask-image: linear-gradient(
+      var(--blur-dir),
+      rgba(0, 0, 0, 0) 12.5%,
+      rgba(0, 0, 0, 1) 25%,
+      rgba(0, 0, 0, 1) 37.5%,
+      rgba(0, 0, 0, 0) 50%
+    );
+    mask-image: linear-gradient(
+      var(--blur-dir),
       rgba(0, 0, 0, 0) 12.5%,
       rgba(0, 0, 0, 1) 25%,
       rgba(0, 0, 0, 1) 37.5%,
@@ -72,9 +90,17 @@ description: Create a layered CSS progressive blur (top or bottom) using multipl
 
   .gradient-blur > div:nth-of-type(2) {
     z-index: 3;
+    -webkit-backdrop-filter: blur(2px);
     backdrop-filter: blur(2px);
-    mask: linear-gradient(
-      to top,
+    -webkit-mask-image: linear-gradient(
+      var(--blur-dir),
+      rgba(0, 0, 0, 0) 25%,
+      rgba(0, 0, 0, 1) 37.5%,
+      rgba(0, 0, 0, 1) 50%,
+      rgba(0, 0, 0, 0) 62.5%
+    );
+    mask-image: linear-gradient(
+      var(--blur-dir),
       rgba(0, 0, 0, 0) 25%,
       rgba(0, 0, 0, 1) 37.5%,
       rgba(0, 0, 0, 1) 50%,
@@ -84,9 +110,17 @@ description: Create a layered CSS progressive blur (top or bottom) using multipl
 
   .gradient-blur > div:nth-of-type(3) {
     z-index: 4;
+    -webkit-backdrop-filter: blur(4px);
     backdrop-filter: blur(4px);
-    mask: linear-gradient(
-      to top,
+    -webkit-mask-image: linear-gradient(
+      var(--blur-dir),
+      rgba(0, 0, 0, 0) 37.5%,
+      rgba(0, 0, 0, 1) 50%,
+      rgba(0, 0, 0, 1) 62.5%,
+      rgba(0, 0, 0, 0) 75%
+    );
+    mask-image: linear-gradient(
+      var(--blur-dir),
       rgba(0, 0, 0, 0) 37.5%,
       rgba(0, 0, 0, 1) 50%,
       rgba(0, 0, 0, 1) 62.5%,
@@ -96,9 +130,17 @@ description: Create a layered CSS progressive blur (top or bottom) using multipl
 
   .gradient-blur > div:nth-of-type(4) {
     z-index: 5;
+    -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
-    mask: linear-gradient(
-      to top,
+    -webkit-mask-image: linear-gradient(
+      var(--blur-dir),
+      rgba(0, 0, 0, 0) 50%,
+      rgba(0, 0, 0, 1) 62.5%,
+      rgba(0, 0, 0, 1) 75%,
+      rgba(0, 0, 0, 0) 87.5%
+    );
+    mask-image: linear-gradient(
+      var(--blur-dir),
       rgba(0, 0, 0, 0) 50%,
       rgba(0, 0, 0, 1) 62.5%,
       rgba(0, 0, 0, 1) 75%,
@@ -108,9 +150,17 @@ description: Create a layered CSS progressive blur (top or bottom) using multipl
 
   .gradient-blur > div:nth-of-type(5) {
     z-index: 6;
+    -webkit-backdrop-filter: blur(16px);
     backdrop-filter: blur(16px);
-    mask: linear-gradient(
-      to top,
+    -webkit-mask-image: linear-gradient(
+      var(--blur-dir),
+      rgba(0, 0, 0, 0) 62.5%,
+      rgba(0, 0, 0, 1) 75%,
+      rgba(0, 0, 0, 1) 87.5%,
+      rgba(0, 0, 0, 0) 100%
+    );
+    mask-image: linear-gradient(
+      var(--blur-dir),
       rgba(0, 0, 0, 0) 62.5%,
       rgba(0, 0, 0, 1) 75%,
       rgba(0, 0, 0, 1) 87.5%,
@@ -120,9 +170,16 @@ description: Create a layered CSS progressive blur (top or bottom) using multipl
 
   .gradient-blur > div:nth-of-type(6) {
     z-index: 7;
+    -webkit-backdrop-filter: blur(32px);
     backdrop-filter: blur(32px);
-    mask: linear-gradient(
-      to top,
+    -webkit-mask-image: linear-gradient(
+      var(--blur-dir),
+      rgba(0, 0, 0, 0) 75%,
+      rgba(0, 0, 0, 1) 87.5%,
+      rgba(0, 0, 0, 1) 100%
+    );
+    mask-image: linear-gradient(
+      var(--blur-dir),
       rgba(0, 0, 0, 0) 75%,
       rgba(0, 0, 0, 1) 87.5%,
       rgba(0, 0, 0, 1) 100%
@@ -132,9 +189,15 @@ description: Create a layered CSS progressive blur (top or bottom) using multipl
   .gradient-blur::after {
     content: "";
     z-index: 8;
+    -webkit-backdrop-filter: blur(64px);
     backdrop-filter: blur(64px);
-    mask: linear-gradient(
-      to top,
+    -webkit-mask-image: linear-gradient(
+      var(--blur-dir),
+      rgba(0, 0, 0, 0) 87.5%,
+      rgba(0, 0, 0, 1) 100%
+    );
+    mask-image: linear-gradient(
+      var(--blur-dir),
       rgba(0, 0, 0, 0) 87.5%,
       rgba(0, 0, 0, 1) 100%
     );
@@ -142,128 +205,16 @@ description: Create a layered CSS progressive blur (top or bottom) using multipl
 </style>
 ```
 
-## Bottom blur (from bottom)
+## Bottom blur variant
 
-```html
-<div class="gradient-blur">
-  <div></div>
-  <div></div>
-  <div></div>
-  <div></div>
-  <div></div>
-  <div></div>
-</div>
-<style>
-  .gradient-blur {
-    position: fixed;
-    z-index: 5;
-    inset: auto 0 0 0;
-    height: 65%;
-    pointer-events: none;
-  }
+Add a modifier class (or update `.gradient-blur` directly) to anchor at the bottom edge and reverse the mask direction:
 
-  .gradient-blur > div,
-  .gradient-blur::before,
-  .gradient-blur::after {
-    position: absolute;
-    inset: 0;
-  }
-
-  .gradient-blur::before {
-    content: "";
-    z-index: 1;
-    backdrop-filter: blur(0.5px);
-    mask: linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0) 0%,
-      rgba(0, 0, 0, 1) 12.5%,
-      rgba(0, 0, 0, 1) 25%,
-      rgba(0, 0, 0, 0) 37.5%
-    );
-  }
-
-  .gradient-blur > div:nth-of-type(1) {
-    z-index: 2;
-    backdrop-filter: blur(1px);
-    mask: linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0) 12.5%,
-      rgba(0, 0, 0, 1) 25%,
-      rgba(0, 0, 0, 1) 37.5%,
-      rgba(0, 0, 0, 0) 50%
-    );
-  }
-
-  .gradient-blur > div:nth-of-type(2) {
-    z-index: 3;
-    backdrop-filter: blur(2px);
-    mask: linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0) 25%,
-      rgba(0, 0, 0, 1) 37.5%,
-      rgba(0, 0, 0, 1) 50%,
-      rgba(0, 0, 0, 0) 62.5%
-    );
-  }
-
-  .gradient-blur > div:nth-of-type(3) {
-    z-index: 4;
-    backdrop-filter: blur(4px);
-    mask: linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0) 37.5%,
-      rgba(0, 0, 0, 1) 50%,
-      rgba(0, 0, 0, 1) 62.5%,
-      rgba(0, 0, 0, 0) 75%
-    );
-  }
-
-  .gradient-blur > div:nth-of-type(4) {
-    z-index: 5;
-    backdrop-filter: blur(8px);
-    mask: linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0) 50%,
-      rgba(0, 0, 0, 1) 62.5%,
-      rgba(0, 0, 0, 1) 75%,
-      rgba(0, 0, 0, 0) 87.5%
-    );
-  }
-
-  .gradient-blur > div:nth-of-type(5) {
-    z-index: 6;
-    backdrop-filter: blur(16px);
-    mask: linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0) 62.5%,
-      rgba(0, 0, 0, 1) 75%,
-      rgba(0, 0, 0, 1) 87.5%,
-      rgba(0, 0, 0, 0) 100%
-    );
-  }
-
-  .gradient-blur > div:nth-of-type(6) {
-    z-index: 7;
-    backdrop-filter: blur(32px);
-    mask: linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0) 75%,
-      rgba(0, 0, 0, 1) 87.5%,
-      rgba(0, 0, 0, 1) 100%
-    );
-  }
-
-  .gradient-blur::after {
-    content: "";
-    z-index: 8;
-    backdrop-filter: blur(64px);
-    mask: linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0) 87.5%,
-      rgba(0, 0, 0, 1) 100%
-    );
-  }
-</style>
+```css
+.gradient-blur--bottom {
+  --blur-dir: to bottom;
+  inset: auto 0 0 0;
+  height: 65%;
+}
 ```
 
 ## Customization knobs

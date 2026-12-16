@@ -1,6 +1,6 @@
 ---
 name: build-awwwards-quality-sites
-description: Art-direct and implement distinctive, motion-rich marketing, editorial, portfolio, and landing websites with original reference-inspired imagery, standout heroes, GSAP choreography, one smooth-scroll engine, optional Three.js shaders, honest icon and logo sourcing, photo avatars, accessibility, and performance safeguards. Use when a user asks for an Awwwards-quality, premium, cinematic, interactive, high-concept, or motion-led website, or explicitly requests this visual and motion system.
+description: Art-direct and implement Awwwards-quality, cinematic, editorial, or motion-led marketing and portfolio websites with GSAP choreography, one smooth-scroll engine, and optional Three.js shaders. Use only when the user explicitly asks for an Awwwards-quality, cinematic, editorial, high-concept, or motion-led marketing or portfolio site (not routine app UIs or standard SaaS landing pages).
 ---
 
 # Build Awwwards-Quality Sites
@@ -11,8 +11,8 @@ Build a cohesive, memorable site whose visual idea, media, typography, and motio
 
 - Inspect the user's reference evidence completely before implementation. Extract only high-level traits such as hierarchy, pacing, contrast, image treatment, and motion principles.
 - Generate a materially new identity, layout, copy system, imagery, and interaction language. Never reuse, trace, or closely reproduce reference assets, screenshots, source code, identity, or copy.
-- Use Aura.build top asset imagery only when the user requests it or it is relevant and available. Treat it as high-level inspiration, not an asset library.
-- Select and name at least one compatible installed web-design skill. Follow the smallest relevant set and avoid combining unrelated aesthetic systems.
+- Only use external design galleries (such as Aura.build) as high-level visual inspiration when the user supplies or explicitly requests them; never scrape or reuse them as an asset library.
+- Call the Skill tool only for the specific technical motion or rendering skills the build needs (such as `"gsap"` for choreography or `"threejs"` for WebGL shaders), rather than pulling in unrelated general web-design skills.
 - Write a compact direction before coding: visual thesis, hero focal asset, type hierarchy, color system, section sequence, motion narrative, chosen smooth-scroll engine, Three.js decision, and asset provenance plan.
 
 ## 2. Build an honest asset system
@@ -62,4 +62,4 @@ Build a cohesive, memorable site whose visual idea, media, typography, and motio
 - Verify keyboard navigation, visible focus, touch behavior, content with JavaScript unavailable, static media fallbacks, and `prefers-reduced-motion` behavior.
 - Check that only one smooth-scroll engine is installed and initialized, ScrollTrigger integration is correct, and all animation and WebGL resources clean up.
 - Search rendered content and source for placeholders, copied reference identity, unsupported claims, misleading logos, uncredited media, and inaccessible split text.
-- Report the chosen web-design skill, asset sources, motion stack, Three.js decision, validation performed, and any remaining limitation.
+- Report the motion stack, Three.js decision, asset sources, any supporting technical skills used, validation performed, and any remaining limitation.

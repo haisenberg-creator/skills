@@ -31,7 +31,7 @@ Look at the current repo to understand its starting state. Read whatever exists;
 - `.agents/rules/pro-max-design.md`: does a design rule already exist? Is it up to date with `pro-max-design.template.md`?
 - `.scratch/`: a sign that a local-markdown issue tracker convention is already in use
 - Is the `triage` skill installed? (a `triage` skill folder alongside this one, or `triage` in your available skills.) This decides whether Section B runs at all.
-- Are any UI/UX design skills installed? (e.g. `taste-skill`, `redesign-skill`, `emil-design-eng`, `visual-prototype`, `pick-ui-library`, `impeccable`, `landing-page-design`, or other skills in the design preset). This decides whether Section D runs.
+- Are any UI/UX design skills installed? (e.g. `taste-skill`, `emil-design-eng`, `precision-prototype`, `pick-ui-library`, `impeccable`, `landing-page-design`, or other skills in the design preset). This decides whether Section D runs.
 - [Bounded contexts](https://martinfowler.com/bliki/BoundedContext.html), in the DDD sense. Almost every repo has just one.
 
 ### 2. Present findings and ask

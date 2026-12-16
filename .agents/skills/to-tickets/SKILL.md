@@ -81,7 +81,7 @@ Do NOT close or modify any parent issue.
 
 **Blocked by:** the numbers/titles of the tickets that gate this one, or "None (can start immediately)".
 
-**Required skills:** the recommended agent skills to execute this ticket (e.g., `implement` for standard engineering, `prototype` for exploratory UI, or `design-taste-frontend` and `emil-design-eng` for UI/UX interaction/polish).
+**Required skills:** the recommended agent skills to execute this ticket (e.g., `implement` for standard engineering, `prototype` for exploratory UI, or `taste-skill` and `emil-design-eng` for UI/UX interaction/polish).
 
 **Verify:** tier <1|2|3> (<runtime-only|regression|seam>) · seam: <public interface, omit for tier 1> · journey: <feature> · proof: <observable end state>
 
@@ -113,7 +113,7 @@ The end-to-end behaviour this ticket makes work, from the user's perspective, no
 
 ## Required skills
 
-The recommended agent skills to execute this ticket (e.g., `implement` for standard engineering, `prototype` for exploratory UI, or `design-taste-frontend` and `emil-design-eng` for UI/UX interaction/polish).
+The recommended agent skills to execute this ticket (e.g., `implement` for standard engineering, `prototype` for exploratory UI, or `taste-skill` and `emil-design-eng` for UI/UX interaction/polish).
 
 ## Verify
 

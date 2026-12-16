@@ -1,0 +1,6 @@
+interface:
+  display_name: "Emil Design Eng"
+  short_description: "Emil Kowalski's UI polish, interaction physics, and animation decisions"
+  default_prompt: "Use $emil-design-eng to review or polish UI components, motion, and micro-interactions."
+policy:
+  allow_implicit_invocation: false

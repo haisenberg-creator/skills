@@ -1,0 +1,5 @@
+interface:
+  display_name: "Animation On Scroll"
+  short_description: "Add IntersectionObserver scroll-reveal triggers with Tailwind keyframes"
+policy:
+  allow_implicit_invocation: false

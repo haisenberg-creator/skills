@@ -1,6 +1,7 @@
 ---
 name: 3d-ultra-realistic-water
-description: Build an ultra-realistic open ocean in Three.js with a deep-water Gerstner spectrum shaded per pixel from analytic derivatives, each wave faded at its own pixel footprint, plus Fresnel sky-cube and planar reflections, subsurface light through the crests, HDR sun glitter, Jacobian lace foam, a Kelvin wake, hull foam, buoyancy queries and aerial perspective into the sky's horizon haze. Use for seas, oceans, sunset or daylight water, sun glitter paths, ship or boat scenes, wakes, coastal flyovers and any 3D scene with a moving camera and a water horizon. Includes the approved water from Pirate Ship Sunset as a reusable module and demo.
+description: Build an ultra-realistic open ocean in Three.js with per-pixel Gerstner waves, footprint fading, Fresnel sky and planar reflections, sun glitter, lace foam, a Kelvin wake, buoyancy queries, and reusable demo module.
+disable-model-invocation: true
 ---
 
 # 3D Ultra-Realistic Water
@@ -8,7 +9,6 @@ description: Build an ultra-realistic open ocean in Three.js with a deep-water G
 Use this for an open sea seen by a moving camera, with a horizon and a sun. Reach for something else in these cases:
 
 - **Mirror-flat water seen from the waterline with no mesh:** a full-screen analytic water plane is cheaper.
-- **Ripples that follow the cursor on a UI surface:** use `shaders-cursor-ripples`.
 - **A small pool that reacts to touch:** use a ping-pong height field.
 
 Source: extracted from **Pirate Ship Sunset**, a single-file Three.js r169 scene in which a three-masted ship sails a rolling sea at sunset under an auto-cycling camera. The water had to stay convincing from 2 m above the waves out to a 12 km horizon.

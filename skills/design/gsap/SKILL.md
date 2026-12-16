@@ -1,6 +1,6 @@
 ---
 name: gsap
-description: Use when you need to add or debug professional web animations with GSAP (timelines, ScrollTrigger, stagger, transforms) in HTML/CSS/JS/React. Includes patterns for smooth motion, performance, and common pitfalls.
+description: Build and debug GSAP animations, timelines, staggers, and ScrollTrigger sequences in JS/TS/React. Use when the user asks for GSAP, ScrollTrigger, pinned or scrubbed scroll timelines, or GSAP cleanup and performance fixes.
 ---
 
 # GSAP (GreenSock), Web Animation Skill
@@ -39,7 +39,9 @@ description: Use when you need to add or debug professional web animations with 
 - ScrollTrigger “not firing” due to wrong trigger sizing/overflow containers
   - Ensure trigger exists, has height, and check scroll container (nested scrolling needs config).
 - Not cleaning up in SPA/React
-  - Use `gsap.context()` and revert on unmount; kill triggers (`ScrollTrigger.getAll().forEach(t => t.kill())`) if needed.
+  - Wrap animations and ScrollTriggers in `gsap.context(() => { ... }, containerRef)` and call `ctx.revert()` on unmount (or use `useGSAP` from `@gsap/react`) so cleanup stays scoped to that component instead of killing unrelated global triggers.
+- Ignoring reduced motion
+  - Gate non-essential motion with `gsap.matchMedia()` checking `(prefers-reduced-motion: no-preference)`, so reduced-motion users see final states immediately without scrubbing or stagger delays.
 - FOUC / measuring before fonts/images load
   - Initialize after layout is stable; run `ScrollTrigger.refresh()` after images load.
 
@@ -84,8 +86,38 @@ gsap
   .to(".story .panel", { xPercent: -200 });
 ```
 
+### 4) Scoped cleanup and reduced motion
+
+```js
+const mm = gsap.matchMedia();
+
+mm.add("(prefers-reduced-motion: no-preference)", () => {
+  const ctx = gsap.context(() => {
+    gsap.from("[data-anim]", {
+      y: 24,
+      autoAlpha: 0,
+      duration: 0.8,
+      stagger: 0.06,
+      scrollTrigger: {
+        trigger: ".story",
+        start: "top 80%",
+      },
+    });
+  }, containerRef);
+
+  return () => ctx.revert();
+});
+
+// On unmount:
+mm.revert();
+```
+
 ## What to ask the user (if requirements unclear)
 
 - Is this a static site or SPA (React/Next/Vue)? Any page transitions?
 - Do we need scroll-driven sections (pin/scrub/snap)?
 - Performance constraints (mobile support, reduced motion)?
+
+## References
+
+- Official GSAP and ScrollTrigger docs in [`REFERENCES.md`](REFERENCES.md).

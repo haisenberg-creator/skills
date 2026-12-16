@@ -1,0 +1,4 @@
+interface:
+  display_name: "Three.js"
+  short_description: "Build and debug interactive 3D WebGL scenes with Three.js"
+  default_prompt: "Use $threejs to build or debug an interactive Three.js WebGL scene with resize handling, visibility pause, reduced-motion support, and GPU resource disposal."

@@ -1,29 +1,37 @@
 ---
 name: video-to-superprompt
-description: Turn a reference video into a super detailed recreation or inspiration prompt. Use when the user provides, mentions, uploads, links, or points to a video and asks to analyze the design, UI, animations, transitions, scroll interactions, typography, colors, assets, WebGL/Three.js, storytelling, section-by-section behavior, or to create a prompt/article that recreates the page, app, interaction, or motion system.
+description: Turn a reference video into a detailed recreation or inspiration build prompt. Use when the user provides or points to a video and asks to analyze its UI, animations, scroll interactions, or assets to produce a recreation prompt or implementation brief.
 ---
 
 # Video To Superprompt
 
 ## Goal
 
-Convert any usable reference video into a builder-ready prompt that captures what the video shows, how it moves, how it should be rebuilt, and what assets or generated media are needed. The default output is one paste-ready prompt unless the user asks for an article, asset pack, or implementation.
+Convert any usable reference video into a builder-ready prompt that captures what the video shows, how it moves, how it should be rebuilt, and what assets or generated media are needed. The default output is one paste-ready prompt unless the user asks for a Markdown write-up, asset pack, or implementation brief.
 
 ## Workflow
 
 1. **Locate the source video.**
-   - Accept local paths, uploaded files, URLs, browser-visible videos, article assets, or repo media.
+   - Accept local paths, uploaded files, URLs, browser-visible videos, or repo media.
    - If the video is referenced but inaccessible, ask for the exact file or URL before inventing details.
    - If the user wants exact recreation, inspect any source HTML/CSS/JS or local page connected to the video before writing the prompt.
 
 2. **Inspect the video technically.**
-   - For local files, run `ffprobe` for duration, dimensions, frame rate, codec, and size.
-   - Extract representative frames with `ffmpeg`, favoring timeline beats over uniform thumbnails.
-   - Suggested quick pass:
+   - First check whether `ffprobe` and `ffmpeg` are available (`command -v ffprobe ffmpeg` on macOS/Linux, or `Get-Command ffprobe, ffmpeg` in PowerShell). If they are missing, ask the user for keyframe screenshots or inspect the live page directly instead of guessing unseen frames.
+   - Run `ffprobe` for duration, dimensions, frame rate, codec, and size, then extract representative frames into an OS temp directory, favoring timeline beats over uniform thumbnails:
      ```bash
+     # macOS / Linux
+     OUT="${TMPDIR:-/tmp}/video-frames"
+     mkdir -p "$OUT"
      ffprobe -v error -show_entries format=duration,size:stream=width,height,r_frame_rate -of json "$VIDEO"
-     mkdir -p /tmp/video-frames
-     ffmpeg -y -i "$VIDEO" -vf fps=1 /tmp/video-frames/frame-%03d.jpg
+     ffmpeg -y -i "$VIDEO" -vf fps=1 "$OUT/frame-%03d.jpg"
+     ```
+     ```powershell
+     # Windows PowerShell
+     $Out = Join-Path $env:TEMP "video-frames"
+     New-Item -ItemType Directory -Force -Path $Out | Out-Null
+     ffprobe -v error -show_entries format=duration,size:stream=width,height,r_frame_rate -of json $Video
+     ffmpeg -y -i $Video -vf fps=1 (Join-Path $Out "frame-%03d.jpg")
      ```
    - For long or scroll-heavy videos, also extract start/middle/end and visible transition moments.
 
@@ -50,12 +58,12 @@ Convert any usable reference video into a builder-ready prompt that captures wha
 6. **Verify before finalizing.**
    - Check that all asset paths/URLs in the prompt exist or are clearly marked as placeholders.
    - If screenshots/frames were created, confirm files are non-empty and representative.
-   - If writing an article or repo artifact, obey local workspace instructions, keep dirty-worktree staging narrow, and commit when required.
+   - If saving output to a file in the workspace, write to the path the user requested (or a clear local Markdown file) and follow the workspace's own conventions without assuming external repo structure.
 
 ## Output Modes
 
 - **Prompt only:** Give the paste-ready prompt and, when helpful, a short asset map above it.
-- **Article:** Create `content.md` plus local frame/video evidence, manifest, and prompts. Follow the current repo article conventions.
+- **Write-up / Markdown file:** Save the breakdown, asset map, and prompt to the user-specified Markdown path (or `superprompt.md` if none is specified), along with optional extracted frame notes.
 - **Implementation brief:** Add a build plan and QA checklist after the prompt.
 - **Asset-generation pack:** Split prompts into background images, video clips, sprites/WebGL, posters, and final page prompt.
 

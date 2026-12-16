@@ -15,6 +15,12 @@
 ## Remediation Cadence
 
 - On 2026-12-14, the user decided to delegate all proposed remediation tracks (Track 1 mechanical fixes, Track 2 ADR 0003 re-bucketing, Track 3 design portfolio cleanup and trigger tuning, plus tooling) in order, starting with Track 1.
+- On 2026-12-16, after a 3-round grilling session, the user confirmed the Track 3 implementation plan:
+  - Vendored design skills (`impeccable`, `taste-skill`, `emil-design-eng`, `landing-page-design`, `redesign-skill`) keep their bodies as shipped except for frontmatter, `agents/openai.yaml`, and in-place bug/contradiction/stale-ref fixes; user-invoked vendored monoliths stay unsplit, while `landing-page-design` remains a model-invoked exception with a narrowed trigger and bug fixes.
+  - Retire `visual-prototype` and `redesign-skill` to `skills/deprecated/` (reversible); keep 6 model-invoked design skills (`impeccable`, `landing-page-design`, `build-awwwards-quality-sites`, `video-to-superprompt`, `gsap`, `threejs`) and 9 user-invoked design skills (`taste-skill`, `emil-design-eng`, `precision-prototype`, `3d-ultra-realistic-water`, `3d-underwater-god-rays`, `progressive-blur`, `design-first-ui-prompting`, `animation-on-scroll`, `pick-ui-library`).
+  - Align `taste-skill` frontmatter `name: taste-skill`, keep `## The Design Flow` in `skills/engineering/ask-matt/SKILL.md`, and add a `Source` column to `skills/design/README.md`.
+  - Centralize web-app Playwright gating in `skills/custom/verification-tiers/SKILL.md` (decided once at `to-spec`/`to-tickets` planning via `Verify: Journey` vs `Verify: tests only`).
+  - Tighten `security-guidance` (security-only, ask before editing, dynamic default branch) and `commit-and-push` (drop "ship" trigger).
 
 ## Related Pages
 

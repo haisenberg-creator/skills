@@ -1,6 +1,7 @@
 // Rebuild demo/index.html from the Blue Hour sources.
 //
-//   node demo/build.mjs <path/to/tanco-assets> [path/to/tanco-iphone-duo.html]
+//   node demo/build.mjs <path/to/tanco-assets> <path/to/tanco-iphone-duo.html>
+//   (or set TANCO_ASSETS and TANCO_REFERENCE)
 //
 // Blue Hour is the living-ocean wallpaper of an iPhone Duo study page. Its
 // aquarium renderer (scene.js), school simulation (flock.js) and Blender
@@ -14,12 +15,17 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const assets = resolve(
-  process.argv[2] || resolve(here, "../../../../../HTML Pages/tanco-assets")
-);
-const reference = resolve(
-  process.argv[3] || resolve(assets, "../tanco-iphone-duo.html")
-);
+const rawAssets = process.argv[2] || process.env.TANCO_ASSETS;
+const rawReference = process.argv[3] || process.env.TANCO_REFERENCE;
+if (!rawAssets || !rawReference) {
+  console.error(
+    "Usage: node demo/build.mjs <path/to/tanco-assets> <path/to/tanco-iphone-duo.html>\n" +
+      "  or set TANCO_ASSETS and TANCO_REFERENCE environment variables"
+  );
+  process.exit(1);
+}
+const assets = resolve(rawAssets);
+const reference = resolve(rawReference);
 const read = (p) => readFileSync(resolve(here, p), "utf8");
 
 function replaceOnce(text, find, replacement, label) {
@@ -42,8 +48,8 @@ let three = page.slice(licenseStart, threeEnd);
 // namespace for which plain createElement is identical in an HTML document.
 three = replaceOnce(
   three,
-  "/* Three.js r170, MIT License — https://threejs.org/ */",
-  "/* Three.js r170, MIT License — threejs.org */",
+  "/* Three.js r170, MIT License \u2014 https://threejs.org/ */",
+  "/* Three.js r170, MIT License - threejs.org */",
   "three banner"
 );
 three = replaceOnce(
@@ -139,7 +145,7 @@ const html = `<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#031923">
 <meta name="color-scheme" content="dark">
-<title>Underwater God Rays — Three.js · WebGL2 · GLSL</title>
+<title>Underwater God Rays: Three.js · WebGL2 · GLSL</title>
 <meta name="description" content="Volumetric underwater light in Three.js: one drifting swell field, marched along every view ray at half resolution, becomes shafts that converge on the sun, rippling caustics inside each beam, a shimmering surface underside and dappled light on a schooling sardine shoal.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23062533'/%3E%3Cpath d='M14 4h4l7 24H7z' fill='%23bfeaf5' opacity='.55'/%3E%3C/svg%3E">
 <style>

@@ -1,6 +1,7 @@
 ---
 name: animation-on-scroll
-description: Create an on-scroll animation trigger using IntersectionObserver with Tailwind-friendly animation classes and keyframes. Use when asked for scroll-reveal, animate-on-scroll, or sequencing element animations when they enter the viewport.
+description: Create an IntersectionObserver on-scroll animation trigger with Tailwind-friendly keyframes and reduced-motion support.
+disable-model-invocation: true
 ---
 
 # Animation On Scroll Skill

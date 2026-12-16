@@ -1,0 +1,5 @@
+interface:
+  display_name: "Progressive Blur"
+  short_description: "Create a layered CSS progressive blur using stepped backdrop-filter masks"
+policy:
+  allow_implicit_invocation: false

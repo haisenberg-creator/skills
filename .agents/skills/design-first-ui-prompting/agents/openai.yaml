@@ -1,0 +1,5 @@
+interface:
+  display_name: "Design-First UI Prompting"
+  short_description: "Write spec-driven, design-first prompts for consistent UI generation"
+policy:
+  allow_implicit_invocation: false

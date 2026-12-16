@@ -1,0 +1,6 @@
+interface:
+  display_name: "Taste Skill"
+  short_description: "Anti-slop frontend design system with variance, motion, and density dials"
+  default_prompt: "Use $taste-skill to design or refine this landing page, portfolio, or redesign."
+policy:
+  allow_implicit_invocation: false
